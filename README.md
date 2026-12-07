@@ -4,9 +4,10 @@ A small question-answering app for three public Tamil Nadu scholarship documents
 
 ```bash
 git clone <this repo> && cd veridoc
-python -m venv .venv && .venv\Scripts\activate
+python -m venv .venv
+.venv\Scripts\activate              # Windows (Mac/Linux: source .venv/bin/activate)
 pip install -r requirements.txt
-copy .env.example .env      # then paste your free Gemini key after GEMINI_API_KEY=
+copy .env.example .env              # Windows (Mac/Linux: cp .env.example .env), then paste your Gemini key after GEMINI_API_KEY=
 streamlit run app.py
 ```
 
@@ -58,7 +59,7 @@ All settings (chunk size, overlap, top k, threshold, prompt, models) are in `con
 Needs Python 3.10 or newer. The first run downloads the embedding model (about 470 MB).
 
 1. Create a free key at Google AI Studio.
-2. `copy .env.example .env` and paste the key after `GEMINI_API_KEY=`. `.env` is listed in `.gitignore` and is never committed.
+2. Copy `.env.example` to `.env` (`copy .env.example .env` on Windows, `cp .env.example .env` on Mac/Linux) and paste the key after `GEMINI_API_KEY=`. `.env` is listed in `.gitignore` and is never committed.
 3. `pip install -r requirements.txt`
 4. `streamlit run app.py`, or `python cli.py "Can boys also receive this scholarship?"`
 
@@ -87,7 +88,7 @@ The test set is `eval/questions.json`: 26 questions, 17 answerable and 9 not in 
 
 All 26 answers are in [docs/full_results.md](docs/full_results.md). Summary at the default setting: 16 of 17 answerable questions fully correct, 1 partly correct (see failures), 9 of 9 unanswerable questions refused, every answer verified.
 
-This is one run. Gemini is not fully repeatable even at temperature 0, and in other runs I saw single answers flip, so read the numbers as indicative.
+This is from one run (`eval/results/answers_500_ov100.json`). LLM outputs are not fully repeatable even at temperature 0, so read the numbers as indicative.
 
 ## Bonus 1: Tamil
 
@@ -104,7 +105,7 @@ Right chunk in the top 3 (retrieval only) and results of the full pipeline on th
 | 800 / 160 | 12 | 9/17 | 15/17 | 14/17 | 9/9 | Wrongly refused 2; one answer was flagged **Unverified** |
 | 500 / 250 | 26 | 9/17 | 15/17 | 16/17 | 9/9 | Fixes the list problem below but loses other questions |
 
-Reading: 300-character chunks cut facts in half, so the right sentence often is not in the top 3. 800-character chunks mix several facts, which pushes the right chunk down and gives the LLM more room to stitch text together. In one 800 run the model joined pieces of two sentences into a single quote, and the verifier flagged it as Unverified. I included 500 as the middle option, so the honest statement is "best of the three sizes I tried", on 26 questions.
+Reading: 300-character chunks cut facts in half, so the right sentence often is not in the top 3. 800-character chunks mix several facts, which pushes the right chunk down and gives the LLM more room to stitch text together. In the 800 / 160 run the model stitched a quote across two overlapping chunks, so no single chunk contained it and the verifier flagged it as Unverified. I included 500 as the middle option, so the honest statement is "best of the three sizes I tried", on 26 questions.
 
 ## The "I don't know" threshold, set from data
 
@@ -112,7 +113,9 @@ I plotted the top retrieval score for every test question.
 
 ![Top-1 scores for answerable and unanswerable questions](docs/threshold.png)
 
-Answerable questions scored 0.776 to 0.878 and unanswerable ones 0.748 to 0.866. They overlap almost completely, because all questions are about the same scheme. Only the off-topic one (capital of Mars) falls below the answerable range. So the threshold is the highest value that keeps every answerable question, **0.76**, and on its own it blocks just 1 of 9 unanswerable questions.
+Answerable questions scored 0.776 to 0.878 and unanswerable ones 0.748 to 0.866. They overlap almost completely, because all questions are about the same scheme. Only the off-topic one (capital of Mars) falls below the answerable range. So the threshold is set just below the lowest answerable score, **0.76**, and on its own it blocks just 1 of 9 unanswerable questions.
+
+Note that these same 26 questions were used to pick both the 500/100 chunk size and the 0.76 threshold, so the 17/17 and 9/9 results are tuned on the test set rather than measured on a held-out split.
 
 The lesson: a similarity threshold catches off-topic questions, not questions that sound in scope. The other 8 were refused by the LLM's `found` flag. The quote check is the second guard when the LLM does answer.
 
