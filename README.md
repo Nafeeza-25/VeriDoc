@@ -17,9 +17,9 @@ All three describe one scheme, the **Moovalur Ramamirtham Ammaiyar Higher Educat
 
 | File in `data/` | Language | What it is | Origin |
 |---|---|---|---|
-| `pudhumai_penn_overview_2022_en.txt` | English | Scheme overview: budget, eligibility, documents, how to apply | Vikaspedia (C-DAC government knowledge portal) |
-| `pudhumai_penn_launch_2022_ta.txt` | Tamil | Government press release for the 5 September 2022 launch: courses covered, which years benefit, first-phase numbers | Tamil Nadu Information and Public Relations department text, republished on Vikaspedia Tamil |
-| `pudhumai_penn_college_notice_2024_25_en.txt` | English | 2024-25 college notice: now boys and girls, government-aided Tamil-medium schools included | Notice published by a college (public PDF) |
+| `pudhumai_penn_overview_2022_en.txt` | English | Scheme overview: budget, eligibility, documents, how to apply | [Vikaspedia (C-DAC government knowledge portal)](https://schemes.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-tamil-nadu/pudhumai-penn-scheme?lgn=en) |
+| `pudhumai_penn_launch_2022_ta.txt` | Tamil | Government press release for the 5 September 2022 launch: courses covered, which years benefit, first-phase numbers | [Tamil Nadu Information and Public Relations department text on Vikaspedia Tamil](https://schemes.vikaspedia.in/viewcontent/schemesall/%E0%AE%AA%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%AE%E0%AF%88%E0%AE%AA%E0%AF%8D%E2%80%8C-%E0%AE%AA%E0%AF%86%E0%AE%A3%E0%AF%8D%E2%80%8C-%E0%AE%A4%E0%AE%BF%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%AE%E0%AF%8D?lgn=ta) |
+| `pudhumai_penn_college_notice_2024_25_en.txt` | English | 2024-25 college notice: now boys and girls, government-aided Tamil-medium schools included | [Karunya Institute of Technology and Sciences 2024-25 notice (PDF)](https://www.karunya.edu/sites/default/files/img/Scholarship/TAMIL-PUDHALVAN.pdf) |
 
 Reasons for the choice:
 - **The Tamil question is a core test, not an extra.** A Tamil question must find English text, and an English question must find Tamil text. Both are in the test set.
