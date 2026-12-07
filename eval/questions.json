@@ -1,0 +1,246 @@
+[
+  {
+    "id": "q01",
+    "lang": "en",
+    "answerable": true,
+    "question": "When was the Pudhumai Pen scheme launched?",
+    "evidence": [
+      "05.09.2022"
+    ],
+    "expected": "5 September 2022"
+  },
+  {
+    "id": "q02",
+    "lang": "en",
+    "answerable": true,
+    "question": "How much money does a student receive every month under the scheme?",
+    "evidence": [
+      "Rs.1000 scholarship",
+      "மாதம் ரூ. 1000 வீதம்"
+    ],
+    "expected": "Rs 1000 per month"
+  },
+  {
+    "id": "q03",
+    "lang": "en",
+    "answerable": true,
+    "question": "What is the budget allocation of the scheme?",
+    "evidence": [
+      "Rs 698 crore"
+    ],
+    "expected": "Rs 698 crore"
+  },
+  {
+    "id": "q04",
+    "lang": "en",
+    "answerable": true,
+    "question": "Which documents are required to enrol?",
+    "evidence": [
+      "Residence Certificate"
+    ],
+    "expected": "Aadhaar or voter ID, residence certificate, 10th and 12th mark sheets, transfer certificate, bank passbook, family income certificate"
+  },
+  {
+    "id": "q05",
+    "lang": "en",
+    "answerable": true,
+    "question": "Can distance education or open university students get the scholarship?",
+    "evidence": [
+      "not applicable for distance education"
+    ],
+    "expected": "No"
+  },
+  {
+    "id": "q06",
+    "lang": "en",
+    "answerable": true,
+    "question": "Can boys also receive this scholarship?",
+    "evidence": [
+      "For both Boys and Girls"
+    ],
+    "expected": "Yes from 2024-25 (Tamil Pudhalvan); the 2022 overview covers girls only"
+  },
+  {
+    "id": "q07",
+    "lang": "en",
+    "answerable": true,
+    "question": "Are students from government aided schools eligible?",
+    "evidence": [
+      "Government Aided Schools (Tamil Medium only)"
+    ],
+    "expected": "Yes from 2024-25 if Tamil medium only; the 2022 overview mentions government schools only"
+  },
+  {
+    "id": "q08",
+    "lang": "en",
+    "answerable": true,
+    "question": "How many college students were to benefit in the first phase on the launch day?",
+    "evidence": [
+      "67000"
+    ],
+    "expected": "67,000"
+  },
+  {
+    "id": "q09",
+    "lang": "ta",
+    "answerable": true,
+    "question": "புதுமைப் பெண் திட்டத்தில் மாதம் எவ்வளவு உதவித்தொகை வழங்கப்படுகிறது?",
+    "evidence": [
+      "மாதம் ரூ. 1000 வீதம்",
+      "Rs.1000 scholarship"
+    ],
+    "expected": "Rs 1000 per month"
+  },
+  {
+    "id": "q10",
+    "lang": "ta",
+    "answerable": true,
+    "question": "எந்தெந்த படிப்புகளுக்கு இந்த உதவித்தொகை வழங்கப்படும்?",
+    "evidence": [
+      "பாரா மெடிக்கல் படிப்பு"
+    ],
+    "expected": "Certificate, diploma, bachelor's degrees, professional and paramedical courses"
+  },
+  {
+    "id": "q11",
+    "lang": "ta",
+    "answerable": true,
+    "question": "இத்திட்டத்தில் சேர என்னென்ன ஆவணங்கள் தேவை?",
+    "evidence": [
+      "Residence Certificate"
+    ],
+    "expected": "Aadhaar or voter ID, residence certificate, mark sheets, transfer certificate, bank passbook, income certificate"
+  },
+  {
+    "id": "q12",
+    "lang": "en",
+    "answerable": true,
+    "question": "Which website is used to apply online?",
+    "evidence": [
+      "tnsocialwelfare.tn.gov.in"
+    ],
+    "expected": "tnsocialwelfare.tn.gov.in"
+  },
+  {
+    "id": "q13",
+    "lang": "en",
+    "answerable": true,
+    "question": "How many women is the scheme meant to help every year?",
+    "evidence": [
+      "6 lakh women annually"
+    ],
+    "expected": "6 lakh"
+  },
+  {
+    "id": "q14",
+    "lang": "en",
+    "answerable": true,
+    "question": "Where should eligible students register in their college?",
+    "evidence": [
+      "Student Affairs Office"
+    ],
+    "expected": "Student Affairs Office"
+  },
+  {
+    "id": "q15",
+    "lang": "en",
+    "answerable": true,
+    "question": "What is the aim of the scheme?",
+    "evidence": [
+      "increasing the higher education enrolment rate"
+    ],
+    "expected": "Raise higher education enrolment of girls from government schools"
+  },
+  {
+    "id": "q16",
+    "lang": "ta",
+    "answerable": true,
+    "question": "இந்தத் திட்டம் எந்த நாளில் தொடங்கப்பட்டது?",
+    "evidence": [
+      "05.09.2022"
+    ],
+    "expected": "5 September 2022"
+  },
+  {
+    "id": "q17",
+    "lang": "en",
+    "answerable": true,
+    "question": "Does a student who studied Std 6 to 8 in a private school under the Right to Education scheme and Std 9 to 12 in a government school qualify?",
+    "evidence": [
+      "கல்வி உரிமைத் திட்டத்தின் கீழ்"
+    ],
+    "expected": "Yes"
+  },
+  {
+    "id": "u01",
+    "lang": "en",
+    "answerable": false,
+    "question": "What is the monthly amount under the Kalaignar Magalir Urimai Thogai scheme?",
+    "evidence": [],
+    "expected": ""
+  },
+  {
+    "id": "u02",
+    "lang": "en",
+    "answerable": false,
+    "question": "What is the last date to apply for the Pudhumai Pen scheme?",
+    "evidence": [],
+    "expected": ""
+  },
+  {
+    "id": "u03",
+    "lang": "en",
+    "answerable": false,
+    "question": "Does the scheme pay for postgraduate studies such as M.Sc. or M.Tech.?",
+    "evidence": [],
+    "expected": ""
+  },
+  {
+    "id": "u04",
+    "lang": "en",
+    "answerable": false,
+    "question": "What is the maximum family income allowed to qualify?",
+    "evidence": [],
+    "expected": ""
+  },
+  {
+    "id": "u05",
+    "lang": "en",
+    "answerable": false,
+    "question": "Which bank issues the debit cards given to students?",
+    "evidence": [],
+    "expected": ""
+  },
+  {
+    "id": "u06",
+    "lang": "en",
+    "answerable": false,
+    "question": "How many girls applied to the scheme in 2024?",
+    "evidence": [],
+    "expected": ""
+  },
+  {
+    "id": "u07",
+    "lang": "en",
+    "answerable": false,
+    "question": "What is the capital of Mars?",
+    "evidence": [],
+    "expected": ""
+  },
+  {
+    "id": "u08",
+    "lang": "ta",
+    "answerable": false,
+    "question": "புதுமைப் பெண் திட்டத்திற்கு விண்ணப்பிக்கக் கடைசி தேதி என்ன?",
+    "evidence": [],
+    "expected": ""
+  },
+  {
+    "id": "u09",
+    "lang": "en",
+    "answerable": false,
+    "question": "How much is the scholarship under the Naan Mudhalvan scheme?",
+    "evidence": [],
+    "expected": ""
+  }
+]

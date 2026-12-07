@@ -1,0 +1,6 @@
+sentence-transformers==6.3.0
+numpy==2.2.6
+requests==2.34.2
+python-dotenv==1.2.4
+streamlit==1.65.0
+matplotlib==3.10.9
