@@ -11,6 +11,16 @@ copy .env.example .env              # Windows (Mac/Linux: cp .env.example .env),
 streamlit run app.py
 ```
 
+## Summary of Results
+
+- **Answerable questions:** 16/17 fully correct and 1/17 partly correct (`q10`, split course list); 17/17 quote-verified ([full results](docs/full_results.md))
+- **Unanswerable questions:** 9/9 refused with `I don't know from these documents`
+- **Unit tests:** `pytest -q` passes all 8 offline tests (no API key needed)
+
+## Interface
+
+![VeriDoc Streamlit UI](docs/ui.png)
+
 ## Why these documents
 
 All three describe one scheme, the **Moovalur Ramamirtham Ammaiyar Higher Education Assurance (Pudhumai Penn) scheme**, which gives Rs 1000 a month to students who studied in government schools.
@@ -70,7 +80,7 @@ python evaluate.py retrieval          # no API key needed; also writes docs/thre
 python evaluate.py answers            # full pipeline on all 26 questions
 python evaluate.py answers --size 800 --overlap 160
 python evaluate.py report             # markdown table of the answers
-pip install -r requirements-dev.txt && pytest
+pip install -r requirements-dev.txt && pytest -q   # unit tests; no API key needed
 ```
 
 ## Test questions
