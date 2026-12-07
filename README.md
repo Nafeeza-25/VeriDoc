@@ -60,9 +60,34 @@ question ──► embed ──► top 3 chunks ──► score >= threshold? �
 | Interface | Streamlit app and a command-line script | Streamlit shows the chunks, scores and badge |
 | Framework | none (no LangChain) | About 200 lines in total, so each step can be read and explained |
 
-The quote check (`verify.py`) lowercases text, removes punctuation and spacing differences, and tests whether the quote is a substring of a retrieved chunk. Quotes stay in the document language, so the check works for Tamil too. A prompt saying "do not guess" is a request; this check is code. It proves the quote exists. It does not prove the answer follows from it.
-
 All settings (chunk size, overlap, top k, threshold, prompt, models) are in `config.py`.
+
+## Why VeriDoc is Different
+
+Many RAG demos rely only on a prompt saying "do not guess". VeriDoc enforces two separate checks in code:
+
+- **Refusal gates (`pipeline.py`):** If the top retrieval score falls below `0.76`, or if the LLM returns `"found": false`, the app returns `I don't know from these documents`.
+- **Quote verification (`verify.py`):** Whenever the LLM does answer, it must return an exact supporting quote in the passage's own language. `verify.py` normalizes case, Unicode punctuation/symbols, and whitespace, then checks whether that quote appears verbatim in one of the retrieved chunks. If not, the UI flags the result with an **Unverified answer** warning badge instead of presenting it as verified.
+
+The quote check does not prove the answer logically follows from the quote, but it proves the citation exists in the retrieved text rather than being invented or stitched across chunks.
+
+## Task Checklist
+
+| Requirement from the brief | Where it is implemented in VeriDoc |
+|---|---|
+| Load documents and split into chunks | `ingest.py` (500-character chunks, 100-character overlap) |
+| Create embeddings with a free option | `store.py` using `intfloat/multilingual-e5-small` (local CPU, free) |
+| Store chunks in a vector store / in-memory list | In-memory NumPy matrix + dot-product search (`store.py`) |
+| Retrieve top 3 chunks and send to an LLM | `pipeline.py` (top-3 retrieval + threshold) and `llm.py` (Gemini free tier / Groq / Ollama) |
+| Show answer + source (document name + chunk text) | Streamlit UI (`app.py`) and CLI (`cli.py`) |
+| Say `I don't know from these documents` if not found | Threshold gate + LLM `found` flag (`pipeline.py`), backed by `verify.py` |
+| Provide a CLI or simple UI | Both: `streamlit run app.py` and `python cli.py "question"` |
+| README: install and run steps | `Run it` section |
+| README: documents, embedding model, vector store, LLM, and why | `Why these documents` and `How it works` sections |
+| README: table of test questions, answers, correctness | `Test questions` section (6 examples + `docs/full_results.md`) |
+| README: one thing that didn't work well and how to improve | `What didn't work well, and what I tried` section |
+| Bonus: Tamil question | `Test questions` (#3 and #4) and `Bonus 1: Tamil` |
+| Bonus: chunk size comparison | `Bonus 2: chunk size 300 vs 500 vs 800` |
 
 ## Run it
 
@@ -158,3 +183,7 @@ evaluate.py           retrieval sweep, full runs, report
 data/  eval/  docs/   documents, test questions and results, chart and tables
 tests/                unit tests that need no API key
 ```
+
+## Project Context
+
+Built in December 2026 as a focused, inspectable RAG prototype (~200 lines of core Python) centered on answering strictly from a small set of public English and Tamil documents, verifying citations in code, and keeping every component simple enough to explain and modify live.
