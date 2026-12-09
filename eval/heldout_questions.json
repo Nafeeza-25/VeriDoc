@@ -1,0 +1,37 @@
+[
+  {
+    "id": "h01",
+    "lang": "en",
+    "answerable": true,
+    "question": "How many government school girl students enrolling in engineering courses under the 7.5 percent reservation in 2022 were expected to receive the assistance?",
+    "expected": "9,981"
+  },
+  {
+    "id": "h02",
+    "lang": "en",
+    "answerable": true,
+    "question": "Are students who studied in Corporation Schools eligible for the scheme?",
+    "expected": "Yes (listed in the 2024-25 college notice; not listed in the 2022 overview)"
+  },
+  {
+    "id": "h03",
+    "lang": "ta",
+    "answerable": true,
+    "question": "புதுமைப் பெண் திட்ட தொடக்க விழா சென்னையில் எந்தக் கல்லூரி வளாகத்தில் நடைபெற்றது?",
+    "expected": "பாரதி மகளிர் கல்லூரி வளாகம் (Bharathi Women's College campus)"
+  },
+  {
+    "id": "h04",
+    "lang": "en",
+    "answerable": false,
+    "question": "What is the maximum age limit to apply for the Pudhumai Penn scheme?",
+    "expected": ""
+  },
+  {
+    "id": "h05",
+    "lang": "en",
+    "answerable": false,
+    "question": "Who won the 2024 ICC Men's T20 World Cup?",
+    "expected": ""
+  }
+]

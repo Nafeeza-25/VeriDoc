@@ -1,0 +1,57 @@
+[
+  {
+    "id": "h01",
+    "question": "How many government school girl students enrolling in engineering courses under the 7.5 percent reservation in 2022 were expected to receive the assistance?",
+    "answerable": true,
+    "expected": "9,981",
+    "answer": "9,981 government school girl students",
+    "status": "verified",
+    "top_score": 0.9136,
+    "quote": "It is envisaged that 9,981 government school girl students who enroll in engineering courses for the year 2022 under the",
+    "source": "pudhumai_penn_overview_2022_en.txt"
+  },
+  {
+    "id": "h02",
+    "question": "Are students who studied in Corporation Schools eligible for the scheme?",
+    "answerable": true,
+    "expected": "Yes (listed in the 2024-25 college notice; not listed in the 2022 overview)",
+    "answer": "I don't know from these documents",
+    "status": "declined_by_model",
+    "top_score": 0.8289,
+    "quote": "",
+    "source": null
+  },
+  {
+    "id": "h03",
+    "question": "புதுமைப் பெண் திட்ட தொடக்க விழா சென்னையில் எந்தக் கல்லூரி வளாகத்தில் நடைபெற்றது?",
+    "answerable": true,
+    "expected": "பாரதி மகளிர் கல்லூரி வளாகம் (Bharathi Women's College campus)",
+    "answer": "பாரதி மகளிர் கல்லூரி வளாகத்தில்",
+    "status": "verified",
+    "top_score": 0.8449,
+    "quote": "சென்னை, பாரதி மகளிர் கல்லூரி வளாகத்தில் நடைபெற்ற விழாவில்",
+    "source": "pudhumai_penn_launch_2022_ta.txt"
+  },
+  {
+    "id": "h04",
+    "question": "What is the maximum age limit to apply for the Pudhumai Penn scheme?",
+    "answerable": false,
+    "expected": "",
+    "answer": "I don't know from these documents",
+    "status": "declined_by_model",
+    "top_score": 0.8515,
+    "quote": "",
+    "source": null
+  },
+  {
+    "id": "h05",
+    "question": "Who won the 2024 ICC Men's T20 World Cup?",
+    "answerable": false,
+    "expected": "",
+    "answer": "I don't know from these documents",
+    "status": "declined_by_model",
+    "top_score": 0.7674,
+    "quote": "",
+    "source": null
+  }
+]
