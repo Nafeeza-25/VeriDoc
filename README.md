@@ -3,7 +3,7 @@
 A small question-answering app for three public Tamil Nadu scholarship documents. It answers in English or Tamil, shows the exact source text, and **checks in code that the quote the LLM gives really appears in the retrieved text**. If the evidence is not in the documents, it says `I don't know from these documents`.
 
 ```bash
-git clone <this repo> && cd veridoc
+git clone https://github.com/Nafeeza-25/VeriDoc.git && cd VeriDoc
 python -m venv .venv
 .venv\Scripts\activate              # Windows (Mac/Linux: source .venv/bin/activate)
 pip install -r requirements.txt
@@ -53,7 +53,7 @@ question ──► embed ──► top 3 chunks ──► score >= threshold? �
 
 | Part | Choice | Why |
 |---|---|---|
-| Chunking | about 500 characters, 100 overlap, cut at sentence or word edges | Best of three sizes tried (see below) |
+| Chunking | about 500-character windows, 100 overlap, snapped to sentence or word edges | Best of three sizes tried (see below) |
 | Embeddings | `intfloat/multilingual-e5-small`, runs locally on CPU | Free, 100 languages including Tamil, one model for both languages |
 | Vector store | a numpy matrix, searched by dot product | 18 vectors. Exact search is one line, nothing to install. FAISS only pays off at far larger scale |
 | LLM | Gemini `gemini-3.5-flash-lite` (free tier), temperature 0 | Free, handles Tamil. Groq and local Ollama also work by editing `.env` |
@@ -158,7 +158,7 @@ The lesson: a similarity threshold catches off-topic questions, not questions th
 
 1. **A list split across two chunks.** "Which courses does the scheme cover?" (Tamil) returns only part of the list: the course list in the press release is cut between chunks, and the top 3 held only the second half. That is the one partly correct answer (row q10).
    - I tried raising overlap from 100 to 250. It repaired that answer, but lowered Hit@3 from 17 to 15 and made one previously correct answer a wrong refusal, so I did not adopt it.
-   - What I would do next: sentence-aware chunking, or adding the neighbouring chunks of the best hit before calling the LLM.
+   - What I would do next: splitting on whole sentences or paragraphs first instead of fixed character windows, or adding the neighbouring chunks of the best hit before calling the LLM.
 2. **Answer language.** Early runs answered two English questions in Tamil because the source passage was Tamil. Rewording the prompt did not help. Choosing the language in code (check for Tamil letters, then tell the model) did: no English question was answered in Tamil in the next run.
 3. **The score threshold alone is weak** (previous section). Next I would add keyword matching alongside embeddings. Tamil words carry suffixes, so that needs a stemmer or subword tokenizer first.
 
