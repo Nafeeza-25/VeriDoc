@@ -13,9 +13,8 @@ streamlit run app.py
 
 ## Summary of Results
 
-- **Answerable questions:** 16/17 fully correct and 1/17 partly correct (`q10`, split course list); 17/17 quote-verified ([full results](docs/full_results.md))
-- **Unanswerable questions:** 9/9 refused with `I don't know from these documents`
-- **Held-out sanity check (5 new questions):** 4/5 correct (`2/3` answerable verified, `2/2` unanswerable refused; [details](#held-out-check-5-new-questions))
+- **26-question tuning/eval set:** 17/17 quote-verified (`16/17` fully correct, `1/17` partly correct on `q10`) and 9/9 unanswerable refused with `I don't know from these documents` ([full results](docs/full_results.md))
+- **Held-out sanity check (5 new questions, not used for tuning):** 4/5 correct (`2/3` answerable verified, `2/2` unanswerable refused; [details](#held-out-check-5-new-questions))
 - **Unit tests:** `pytest -q` passes all 8 offline tests (no API key needed)
 
 ## Interface
@@ -168,7 +167,7 @@ To check behaviour without test-set tuning, I wrote 5 new questions (`eval/heldo
 | h05 | Unanswerable (off-topic) | Who won the 2024 ICC Men's T20 World Cup? | `I don't know from these documents` | declined_by_model | 0.7674 | Yes |
 
 **What I found (4/5):**
-- `h02` was missed because all three retrieved chunks came from the 2022 overview (`pudhumai_penn_overview_2022_en.txt`), while `Corporation Schools` is only listed in the 2024–25 notice (`pudhumai_penn_college_notice_2024_25_en.txt`). Because the retrieved passages did not mention Corporation Schools, the model refused rather than guessing, which points directly to adding keyword/BM25 matching alongside dense embeddings.
+- `h02` was missed because all three retrieved chunks came from the 2022 overview (`pudhumai_penn_overview_2022_en.txt`), while `Corporation Schools` is only listed in the 2024–25 notice (`pudhumai_penn_college_notice_2024_25_en.txt`). Because the retrieved passages did not mention Corporation Schools, the model refused rather than guessing. Two untested fixes that would likely help: adding keyword/BM25 matching alongside dense embeddings, or guaranteeing at least one chunk from each document when the corpus is small.
 - `h05` (an unseen off-topic question) scored `0.7674`, just above the `0.76` threshold tuned on the original 26 questions, so the threshold did not block it; the LLM's `found` gate still caught and refused it.
 
 ## What didn't work well, and what I tried
